@@ -1,0 +1,17 @@
+﻿@model Teachers
+@{
+    Layout = "_layout";
+}
+
+<form asp-action="editteacher" asp-controller="teachers" method="post" class="container mt-5">
+
+    <div class="form-group mt-3">
+        <label asp-for="TeacherName" class="form-label">Teacher Name:</label>
+        <input type="text" asp-for="TeacherName" placeholder="Enter your name" class="form-control">
+        <span asp-validation-for="TeacherName" class="btn-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <button type="submit" class="btn btn-primary" value="Add Teacher">Update Teacher</button>
+    </div>
+</form>
