@@ -21,8 +21,8 @@
         </div>
         <div class="form-group mt-3">
             <label asp-for="TeacherId_FK" class="mb-2">Student Teacher:</label>
-            <select asp-for="TeacherId_FK" class="form-select">
-                <option value="" selected disabled>---SELECT TEACHER---</option>
+            <select asp-items="@ViewBag.teacherlist" asp-for="TeacherId_FK" class="form-select">
+                <option value="" selected disabled>--- SELECT TEACHER ---</option>
             </select>
             <span class=" text-danger" asp-validation-for="StudentEmail" ></span>
         </div>

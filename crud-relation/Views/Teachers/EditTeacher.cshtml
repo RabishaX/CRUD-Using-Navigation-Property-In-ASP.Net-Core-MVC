@@ -4,7 +4,7 @@
 }
 
 <form asp-action="editteacher" asp-controller="teachers" method="post" class="container mt-5">
-
+    <input type="hidden" asp-for="TeacherId" />
     <div class="form-group mt-3">
         <label asp-for="TeacherName" class="form-label">Teacher Name:</label>
         <input type="text" asp-for="TeacherName" placeholder="Enter your name" class="form-control">

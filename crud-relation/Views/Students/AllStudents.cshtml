@@ -1,0 +1,45 @@
+﻿@model List<Students>
+
+@{
+    Layout = "_layout";
+}
+
+<div class="d-flex justify-content-between align-items-center my-5">
+    <h2 class="text-center fs-1">All Students</h2>
+    <a asp-controller="Teachers" asp-action="AddTeacher" class="btn btn-dark btn-sm">Add Student</a>
+</div>
+
+<table class="table table-bordered table-responsive">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Teacher</th>
+            <th>Created At</th>
+            <th>Updated At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var students in Model)
+        {
+            <tr>
+                <td>@students.StudentId</td>
+                <td>@students.StudentName</td>
+                <td>@students.StudentEmail</td>
+                <td>@students.Teachers.TeacherName</td>
+                <td>@students.CreatedAt</td>
+                <td>@students.UpdatedAt</td>
+                <td>
+                    <div class="d-flex gap-2">
+                        <a href="@Url.Action("EditStudent", "Students", new { id = students.StudentId })" class="btn btn-sm btn-primary">Edit</a>
+                        <a href="@Url.Action("DeleteStudent", "Students", new { id = students.StudentId })" class="btn btn-sm btn-danger">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        }
+
+                      
+    </tbody>
+    </table>

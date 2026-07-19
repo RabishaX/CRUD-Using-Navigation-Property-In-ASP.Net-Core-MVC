@@ -1,6 +1,8 @@
 ﻿using crud_relation.Db;
 using crud_relation.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
 namespace crud_relation.Controllers
 {
@@ -14,8 +16,27 @@ namespace crud_relation.Controllers
         [HttpGet]
         public IActionResult AddStudent()
         {
+            var teacherdata = context.Teachers.ToList();
+            var selectlist = new SelectList(teacherdata,"TeacherId","TeacherName");
+            ViewBag.teacherlist = selectlist;
             return View();
         }
+        [HttpPost]
+        public IActionResult AddStudent(Students students)
+        {
+            if (ModelState.IsValid)
+            {
+                context.Students.Add(students);
+                context.SaveChanges();
+                return RedirectToAction("AllStudents");
+            }
+            return View("AddStudent");
+        }
         
+        public IActionResult AllStudents()
+        {
+           var allstudents = context.Students.Include(t => t.Teachers).ToList();
+            return View(allstudents);
+        }
     }
 }
