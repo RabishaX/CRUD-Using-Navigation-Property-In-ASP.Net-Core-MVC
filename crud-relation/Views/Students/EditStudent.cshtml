@@ -1,0 +1,35 @@
+﻿@model Students
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-3">
+
+    <h1 class="form-title text-center">Add Students</h1>
+
+    <form asp-controller="Students" asp-action="EditStudent" method="post">
+        <input type="hidden" asp-for="StudentId" />
+        <input type="hidden" asp-for="CreatedAt" />
+        <div class="form-group mt-3">
+            <label asp-for="StudentName" class="mb-2">Student Name:</label>
+            <input type="text" asp-for="StudentName" placeholder="Name" class="form-control">
+            <span class="text-danger" asp-validation-for="StudentName"></span>
+        </div>
+        <div class="form-group mt-3">
+            <label asp-for="StudentEmail" class="mb-2">Student Email:</label>
+            <input type="text" asp-for="StudentEmail" placeholder="Email" class="form-control">
+            <span class=" text-danger" asp-validation-for="StudentEmail"></span>
+        </div>
+        <div class="form-group mt-3">
+            <label asp-for="TeacherId_FK" class="mb-2">Student Teacher:</label>
+            <select asp-items="@ViewBag.teacherlist" asp-for="TeacherId_FK" class="form-select">
+                <option value="" disabled>--- SELECT TEACHER ---</option>
+            </select>
+            <span class=" text-danger" asp-validation-for="StudentEmail"></span>
+        </div>
+
+        <div class="form-group mt-3">
+            <input type="submit" value="Update Student" class="btn btn-primary">
+        </div>
+    </form>
+</div>
